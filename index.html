@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<!-- Vista previa para WhatsApp y redes sociales (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora para educación física.">
+<meta property="og:description" content="Calculadora para educación física, IMC, alumnos, reglamentos deportivos.">
+<meta property="og:image" content="https://i.postimg.cc/MGWbcQb5/CALCULADORACHICA.png">
+<meta property="og:image:secure_url" content="https://i.postimg.cc/MGWbcQb5/CALCULADORACHICA.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Vista previa de la calculadora INTELLI EF-900">
+
+<!-- Tarjeta para X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora para educación física.">
+<meta name="twitter:description" content="Calculadora para educación física, IMC, alumnos, reglamentos deportivos.">
+<meta name="twitter:image" content="https://i.postimg.cc/MGWbcQb5/CALCULADORACHICA.png">
+<title>INTELLI EF-900 — Educación Física, Cuenta Pasos &amp; Reglamentos</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --chassis-top: #262930;
+    --chassis-mid: #1a1c22;
+    --chassis-bot: #111317;
+    --bezel-bg: #0c0e11;
+    --lcd-bg: #9eb595;
+    --lcd-bg-2: #8ca483;
+    --lcd-ink: #132111;
+    --lcd-ink-dim: rgba(19, 33, 17, 0.58);
+    --lcd-grid: rgba(19, 33, 17, 0.08);
+    --lcd-border: #3a4736;
+    --lcd-glow: rgba(158, 181, 149, 0.28);
+    --accent: #38bdf8;
+    --key-dark: #262a33;
+    --key-dark-edge: #111318;
+    --key-num: #323743;
+    --key-num-edge: #161920;
+    --key-op: #2b3544;
+    --key-op-edge: #121822;
+    --key-eq: #0284c7;
+    --key-eq-edge: #03486e;
+    --key-clr: #b91c1c;
+    --key-clr-edge: #5f0d0d;
+    --key-ef: #166534;
+    --key-ef-edge: #0a351b;
+  }
+
+  body.theme-amber {
+    --lcd-bg: #d9a441;
+    --lcd-bg-2: #c5902f;
+    --lcd-ink: #241403;
+    --lcd-ink-dim: rgba(36, 20, 3, 0.62);
+    --lcd-grid: rgba(36, 20, 3, 0.09);
+    --lcd-border: #593b0c;
+    --lcd-glow: rgba(217, 164, 65, 0.32);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1e232c 0%, #0b0d10 100%);
+    color: #e5e7eb;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 470px;
+    padding: 6px;
+  }
+
+  /* CARCASA ÚNICA PORTÁTIL */
+  .chassis {
+    position: relative;
+    background: linear-gradient(180deg, var(--chassis-top) 0%, var(--chassis-mid) 35%, var(--chassis-bot) 100%);
+    border-radius: 18px;
+    border: 2px solid #383d47;
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+    padding: 10px 10px 8px;
+    overflow: hidden;
+  }
+
+  .screw {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #6b7280, #1f2937);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 1px 2px rgba(0,0,0,0.8);
+    z-index: 5;
+  }
+  .screw::after {
+    content: "";
+    position: absolute;
+    top: 3.5px;
+    left: 1.5px;
+    width: 5px;
+    height: 1px;
+    background: #111827;
+    transform: rotate(35deg);
+  }
+  .s-tl { top: 6px; left: 6px; }
+  .s-tr { top: 6px; right: 6px; }
+  .s-bl { bottom: 6px; left: 6px; }
+  .s-br { bottom: 6px; right: 6px; }
+
+  /* CABECERA MARCA DENTRO DE LA CARCASA */
+  .brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 6px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .led-power {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+  }
+
+  .brand-title {
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    font-size: 13px;
+    color: #f8fafc;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-right {
+    font-size: 9px;
+    color: #9ca3af;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* BARRA INTERNA DE CONFIGURACIÓN Y ROLLO */
+  .top-toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .hw-mini-btn {
+    background: linear-gradient(180deg, #2d323d, #1c2028);
+    color: #e2e8f0;
+    border: 1px solid #414856;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 4px 3px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hw-mini-btn:active {
+    transform: translateY(1px);
+  }
+  .hw-mini-btn.active {
+    background: linear-gradient(180deg, #0284c7, #0369a1);
+    border-color: #7dd3fc;
+    color: #fff;
+  }
+  .hw-mini-btn.tape-btn {
+    background: linear-gradient(180deg, #374151, #1f2937);
+    border-color: #6b7280;
+  }
+  .hw-mini-btn.tape-btn.active {
+    background: linear-gradient(180deg, #d97706, #b45309);
+    border-color: #fcd34d;
+    color: #fff;
+  }
+
+  /* BISEL Y VISOR LCD PRINCIPAL */
+  .lcd-bezel {
+    background: var(--bezel-bg);
+    border-radius: 10px;
+    padding: 6px;
+    border: 1.5px solid #323844;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+    margin-bottom: 6px;
+  }
+
+  .lcd-screen {
+    position: relative;
+    background: linear-gradient(180deg, var(--lcd-bg) 0%, var(--lcd-bg-2) 100%);
+    background-image:
+      linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px),
+      linear-gradient(180deg, var(--lcd-bg) 0%, var(--lcd-bg-2) 100%);
+    background-size: 3px 3px, 3px 3px, 100% 100%;
+    color: var(--lcd-ink);
+    border: 2px solid var(--lcd-border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.28), 0 0 12px var(--lcd-glow);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .lcd-indicators {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--lcd-ink-dim);
+    border-bottom: 1px dashed var(--lcd-ink-dim);
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .lcd-badge {
+    padding: 0 3px;
+    border: 1px solid var(--lcd-ink-dim);
+    border-radius: 2px;
+    font-size: 8.5px;
+  }
+  .lcd-badge.on {
+    background: var(--lcd-ink);
+    color: var(--lcd-bg);
+    border-color: var(--lcd-ink);
+  }
+
+  .lcd-expr {
+    min-height: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lcd-ink-dim);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lcd-main-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .lcd-unit {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--lcd-ink-dim);
+    text-transform: uppercase;
+  }
+
+    .lcd-value::-webkit-scrollbar,
+  .lcd-screen::-webkit-scrollbar,
+  .sub-lcd-panel::-webkit-scrollbar,
+  .lcd-input::-webkit-scrollbar,
+  .lcd-select::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .lcd-value,
+  .lcd-screen,
+  .sub-lcd-panel,
+  .lcd-input,
+  .lcd-select {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Evitar flechas nativas de input[type=number] dentro del LCD */
+  .lcd-input[type=number]::-webkit-inner-spin-button,
+  .lcd-input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .lcd-input[type=number] {
+    -moz-appearance: textfield;
+  }
+
+  .lcd-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    line-height: 1.08;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .lcd-subline {
+    margin-top: 3px;
+    padding-top: 2px;
+    border-top: 1px dotted var(--lcd-ink-dim);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--lcd-ink);
+  }
+
+  /* MÓDULO CUENTA PASOS EN VIVO (ESTÉTICA LCD) */
+  .pedometer-lcd {
+    margin-top: 5px;
+    padding: 4px 6px;
+    border: 1.5px solid var(--lcd-ink);
+    border-radius: 4px;
+    background: rgba(19, 33, 17, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .pedo-readout {
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  .pedo-big {
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .pedo-btns {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .lcd-btn {
+    background: var(--lcd-ink);
+    color: var(--lcd-bg);
+    border: 1px solid var(--lcd-ink);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px 5px;
+    cursor: pointer;
+  }
+  .lcd-btn.outline {
+    background: transparent;
+    color: var(--lcd-ink);
+  }
+  .lcd-btn:active {
+    opacity: 0.75;
+  }
+
+  /* CINTA DE PAPEL TÉRMICO */
+  .tape-wrapper {
+    display: none;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.22);
+    overflow: hidden;
+  }
+  .tape-wrapper.visible {
+    display: block;
+  }
+
+  .tape-header {
+    background: #e2e8f0;
+    border-bottom: 1px dashed #64748b;
+    padding: 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .tape-actions {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .tape-act-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: none;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 5px;
+    cursor: pointer;
+  }
+  .tape-act-btn.pdf { background: #b91c1c; }
+  .tape-act-btn.clr { background: #475569; }
+
+  .tape-note-bar {
+    display: flex;
+    gap: 4px;
+    padding: 4px 6px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .tape-note-bar input {
+    flex: 1;
+    font-size: 11px;
+    padding: 3px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .tape-scroll {
+    max-height: 155px;
+    overflow-y: auto;
+    padding: 6px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    background: repeating-linear-gradient(
+      to bottom,
+      #ffffff 0px,
+      #ffffff 21px,
+      #f8fafc 21px,
+      #f8fafc 42px
+    );
+  }
+  .app-shell.solo-tape .tape-scroll {
+    max-height: 360px;
+  }
+
+  .tape-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-bottom: 1px dotted #cbd5e1;
+    padding: 1px 0;
+  }
+  .tape-line.total {
+    font-weight: 900;
+    border-top: 1px solid #0f172a;
+    border-bottom: 2px double #0f172a;
+    background: #fef9c3;
+  }
+  .tape-lbl {
+    color: #334155;
+    word-break: break-word;
+  }
+  .tape-val {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* SELECTOR DE MODOS EF Y PLANILLA/PDF */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 6px;
+    width: 100%;
+  }
+
+  .mode-tab {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: linear-gradient(180deg, #252a34, #171a21);
+    color: #cbd5e1;
+    border: 1px solid #3c4352;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 5px 2px;
+    font-size: 8.5px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .mode-tab.active {
+    background: linear-gradient(180deg, #15803d, #14532d);
+    border-color: #86efac;
+    color: #ffffff;
+  }
+
+  /* SUB-PANTALLA LCD INFERIOR (SIN FONDO GRIS: 100% ESTÉTICA LCD) */
+  .sub-lcd-bezel {
+    background: var(--bezel-bg);
+    border-radius: 9px;
+    padding: 5px;
+    border: 1.5px solid #323844;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.88);
+    margin-bottom: 6px;
+  }
+
+  .sub-lcd-panel {
+    background: linear-gradient(180deg, var(--lcd-bg) 0%, var(--lcd-bg-2) 100%);
+    background-image:
+      linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px),
+      linear-gradient(180deg, var(--lcd-bg) 0%, var(--lcd-bg-2) 100%);
+    background-size: 3px 3px, 3px 3px, 100% 100%;
+    color: var(--lcd-ink);
+    border: 2px solid var(--lcd-border);
+    border-radius: 6px;
+    padding: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: inset 0 2px 7px rgba(0,0,0,0.26);
+  }
+
+  .sub-lcd-title {
+    font-size: 10.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid var(--lcd-ink);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lcd-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .lcd-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .lcd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lcd-field label {
+    font-size: 9px;
+    font-weight: 900;
+    color: var(--lcd-ink);
+  }
+
+  .lcd-input, .lcd-select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--lcd-ink);
+    border: 1.5px solid var(--lcd-ink);
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    outline: none;
+  }
+  .lcd-input::placeholder {
+    color: var(--lcd-ink-dim);
+  }
+
+  .lcd-action-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .lcd-result-box {
+    margin-top: 5px;
+    padding: 4px 6px;
+    border: 1px dashed var(--lcd-ink);
+    background: rgba(19, 33, 17, 0.07);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  /* PLANILLA ESCOLAR Y BIBLIOTECA DE REGLAMENTOS PDF DENTRO DEL LCD */
+  .sheet-table-wrap {
+    max-height: 145px;
+    overflow-y: auto;
+    border: 1.5px solid var(--lcd-ink);
+    margin-bottom: 5px;
+  }
+
+  .lcd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+  .lcd-table th {
+    background: var(--lcd-ink);
+    color: var(--lcd-bg);
+    padding: 3px 4px;
+    text-align: left;
+    font-weight: 900;
+    position: sticky;
+    top: 0;
+  }
+  .lcd-table td {
+    border-bottom: 1px solid var(--lcd-ink-dim);
+    padding: 2px 3px;
+    vertical-align: middle;
+  }
+
+  .tbl-inp {
+    width: 100%;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid var(--lcd-ink-dim);
+    color: var(--lcd-ink);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 3px;
+    border-radius: 2px;
+  }
+
+  .pdf-list {
+    max-height: 175px;
+    overflow-y: auto;
+    border: 1.5px solid var(--lcd-ink);
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdf-item {
+    border: 1px solid var(--lcd-ink);
+    border-radius: 3px;
+    padding: 4px 5px;
+    background: rgba(19, 33, 17, 0.05);
+  }
+
+  .pdf-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .pdf-url-row {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  /* TECLADO 3D Y CRUCETA D-PAD COMPACTOS */
+  .keypad-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mem-dpad-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) 74px;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .dpad-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 18px);
+    gap: 2px;
+    background: #12151b;
+    padding: 2px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+  }
+  .dpad-btn {
+    background: #2b313d;
+    color: #e5e7eb;
+    border: 1px solid #4b5563;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dpad-btn:active { background: #0284c7; }
+
+  .keys-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .key {
+    background: linear-gradient(180deg, var(--key-num), #232730);
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-bottom: 3px solid var(--key-num-edge);
+    border-radius: 6px;
+    padding: 8px 2px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.45);
+  }
+  .key:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+  }
+  .key.fn {
+    background: linear-gradient(180deg, var(--key-dark), #181b22);
+    font-size: 10.5px;
+    padding: 6px 2px;
+    color: #cbd5e1;
+  }
+  .key.op {
+    background: linear-gradient(180deg, var(--key-op), #1b222d);
+    border-bottom-color: var(--key-op-edge);
+    color: #7dd3fc;
+  }
+  .key.eq {
+    background: linear-gradient(180deg, var(--key-eq), #0369a1);
+    border-color: #38bdf8;
+    border-bottom-color: var(--key-eq-edge);
+    color: #ffffff;
+  }
+  .key.clr {
+    background: linear-gradient(180deg, var(--key-clr), #991b1b);
+    border-color: #f87171;
+    border-bottom-color: var(--key-clr-edge);
+    color: #ffffff;
+  }
+  .key.ef {
+    background: linear-gradient(180deg, var(--key-ef), #14532d);
+    border-color: #4ade80;
+    border-bottom-color: var(--key-ef-edge);
+    font-size: 10px;
+    padding: 6px 2px;
+  }
+
+  .chassis-footer {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    color: #9ca3af;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* MODO SOLO ROLLO */
+  .app-shell.solo-tape .lcd-bezel,
+  .app-shell.solo-tape .mode-tabs,
+  .app-shell.solo-tape .sub-lcd-bezel,
+  .app-shell.solo-tape .keypad-section {
+    display: none !important;
+  }
+
+  @media (max-width: 390px) {
+    .app-shell { padding: 3px; }
+    .chassis { padding: 8px 7px 6px; border-radius: 14px; }
+    .lcd-value { font-size: 22px; }
+    .key { padding: 7px 1px; font-size: 12px; }
+    .mode-tab { font-size: 8.2px; padding: 4px 1px; }
+  }
+
+  /* PEQUEÑO RELOJ EN AMBAS PANTALLAS LCD */
+  .mini-clock-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 900;
+    color: var(--lcd-ink);
+    background: rgba(19, 33, 17, 0.14);
+    border: 1px solid var(--lcd-ink);
+    border-radius: 3px;
+    padding: 0 4px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* MODO 6: CRONÓMETRO & CUENTA REGRESIVA */
+  .mode-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #panel-reloj .lcd-btn {
+    min-width: 0;
+    font-size: 8.5px;
+    padding: 3px 4px;
+  }
+
+  .timer-display-box {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    padding: 6px 4px;
+    border: 1.5px solid var(--lcd-ink);
+    border-radius: 4px;
+    background: rgba(19, 33, 17, 0.08);
+    margin: 4px 0 5px;
+    line-height: 1.1;
+  }
+  .timer-display-box.alarm-flash {
+    background: var(--lcd-ink);
+    color: var(--lcd-bg);
+  }
+
+  .lap-list {
+    max-height: 92px;
+    overflow-y: auto;
+    border: 1px dashed var(--lcd-ink);
+    background: rgba(19, 33, 17, 0.05);
+    padding: 3px 5px;
+    font-size: 9.5px;
+    margin-top: 4px;
+  }
+  .lap-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--lcd-ink-dim);
+    padding: 1px 0;
+  }
+  .lap-row:last-child {
+    border-bottom: none;
+  }
+
+
+  .app-shell {
+    width: 100%;
+    max-width: 470px;
+    min-width: 0;
+  }
+  .chassis {
+    width: 100%;
+    min-width: 0;
+  }
+  .sub-lcd-bezel,
+  .sub-lcd-panel,
+  .mode-panel,
+  #panel-reloj,
+  #subViewSw,
+  #subViewCd {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+
+  /* ANCHO FIJO DEL EQUIPO: cambiar de modo no debe modificar la carcasa */
+  html, body {
+    width: 100%;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .app-shell {
+    width: min(100%, 470px) !important;
+    max-width: 470px !important;
+    min-width: 0 !important;
+    flex: 0 0 min(100%, 470px);
+    align-self: flex-start;
+  }
+  .chassis {
+    width: 100% !important;
+    min-width: 100%;
+  }
+  /* Evita que el contenido interno del cronómetro fuerce un recálculo
+     del ancho de la carcasa al activar ese modo. */
+  .mode-tabs, .sub-lcd-bezel, .sub-lcd-panel,
+  .mode-panel, #panel-reloj, #subViewSw, #subViewCd {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <div class="chassis">
+    <div class="screw s-tl"></div>
+    <div class="screw s-tr"></div>
+    <div class="screw s-bl"></div>
+    <div class="screw s-br"></div>
+
+    <!-- CABECERA MARCA -->
+    <div class="brand-header">
+      <div class="brand-left">
+        <span class="led-power" title="Sistema Activo"></span>
+        <span class="brand-title">INTELLI EF-900</span>
+        <span class="brand-sub">EDUCACIÓN FÍSICA</span>
+      </div>
+      <div class="brand-right" id="clockBadge">12-DGT • LCD</div>
+    </div>
+
+    <!-- BARRA DE CONTROL INTERNA (ROLLO + TEMA + FORMATO) -->
+    <div class="top-toolbar">
+      <button class="hw-mini-btn tape-btn" id="btnTapeSolo" onclick="setTapeMode('solo')">SOLO ROLLO</button>
+      <button class="hw-mini-btn tape-btn" id="btnTapeTop" onclick="setTapeMode('top')">ROLLO ARRIBA</button>
+      <button class="hw-mini-btn tape-btn active" id="btnTapeHide" onclick="setTapeMode('hidden')">OCULTAR</button>
+      <button class="hw-mini-btn" id="btnTheme" onclick="toggleTheme()">LCD: VERDE</button>
+      <button class="hw-mini-btn" id="btnSep" onclick="cycleSep()">SEP: AR</button>
+      <button class="hw-mini-btn" id="btnDec" onclick="cycleDec()">DEC: 2</button>
+      <button class="hw-mini-btn" id="btnSound" onclick="toggleSound()">SONIDO: ON</button>
+      <button class="hw-mini-btn" onclick="exportTapePDF()">PDF ROLLO</button>
+    </div>
+
+    <!-- CINTA DE PAPEL TÉRMICO (OCULTA AL INICIO) -->
+    <div class="tape-wrapper" id="tapeWrapper">
+      <div class="tape-header">
+        <span>ROLLO TÉRMICO EF-900</span>
+        <div class="tape-actions">
+          <button class="tape-act-btn pdf" onclick="exportTapePDF()">PDF</button>
+          <button class="tape-act-btn" onclick="exportTapeTXT()">TXT</button>
+          <button class="tape-act-btn" onclick="copyTape()">COPIAR</button>
+          <button class="tape-act-btn clr" onclick="clearTape()">BORRAR</button>
+        </div>
+      </div>
+      <div class="tape-note-bar">
+        <input type="text" id="tapeNoteInput" placeholder="Anotar alumno, prueba o parcial..." onkeydown="if(event.key==='Enter') addNoteToTape()" />
+        <button class="tape-act-btn" onclick="addNoteToTape()">+ ANOTAR</button>
+      </div>
+      <div class="tape-scroll" id="tapeScroll"></div>
+    </div>
+
+    <!-- VISOR LCD PRINCIPAL + CUENTA PASOS -->
+    <div class="lcd-bezel">
+      <div class="lcd-screen">
+        <div class="lcd-indicators">
+          <div>
+            <span class="lcd-badge on" id="indMode">SALUD / FC</span>
+            <span class="lcd-badge" id="indMem">M:0</span>
+            <span class="lcd-badge" id="indStepSensor">PASOS: MANUAL</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span id="indTapeCount">ROLLO: 0</span>
+            <span class="mini-clock-badge" id="miniClockMain">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="lcd-expr" id="lcdExpr">LISTO • EDUCACIÓN FÍSICA</div>
+        <div class="lcd-main-row">
+          <span class="lcd-unit" id="lcdUnit">VAL</span>
+          <div class="lcd-value" id="lcdDisplay">0</div>
+        </div>
+        <div class="lcd-subline">
+          <span id="lcdInfoLeft">ZONA / RITMO / CARGA</span>
+          <span id="lcdInfoRight">GT: 0</span>
+        </div>
+
+        <!-- CUENTA PASOS EN VIVO DENTRO DEL LCD -->
+        <div class="pedometer-lcd">
+          <div class="pedo-readout">
+            <span>CUENTA PASOS: <strong class="pedo-big" id="stepCountVal">0</strong></span>
+            <span id="stepMetricsVal">0,00 km • 0 kcal</span>
+          </div>
+          <div class="pedo-btns">
+            <button class="lcd-btn" id="btnSensorToggle" onclick="togglePedometerSensor()">SENSOR</button>
+            <button class="lcd-btn outline" onclick="addSteps(1)">+1</button>
+            <button class="lcd-btn outline" onclick="addSteps(10)">+10</button>
+            <button class="lcd-btn outline" onclick="addSteps(100)">+100</button>
+            <button class="lcd-btn outline" onclick="sendStepsToTape()">ROLLO</button>
+            <button class="lcd-btn outline" onclick="resetSteps()">CERO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS DE MODOS EDUCACIÓN FÍSICA Y PLANILLA / PDF -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="salud" onclick="switchMode('salud')">SALUD<br>FC / IMC</button>
+      <button class="mode-tab" data-mode="ritmo" onclick="switchMode('ritmo')">RITMO<br>TESTS</button>
+      <button class="mode-tab" data-mode="carga" onclick="switchMode('carga')">CARGA<br>1RM / HIIT</button>
+      <button class="mode-tab" data-mode="clase" onclick="switchMode('clase')">CLASE<br>TORNEO</button>
+      <button class="mode-tab" data-mode="planilla" onclick="switchMode('planilla')">PLANILLA<br>PDF REGL.</button>
+      <button class="mode-tab" data-mode="reloj" onclick="switchMode('reloj')">CRONO<br>TEMPOR.</button>
+    </div>
+
+    <!-- PANEL INFERIOR CON ESTÉTICA 100% LCD -->
+    <div class="sub-lcd-bezel">
+      <div class="sub-lcd-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:8.5px; font-weight:800; color:var(--lcd-ink-dim); margin-bottom:4px; padding-bottom:2px; border-bottom:1px dotted var(--lcd-ink-dim);">
+          <span id="subClockModeLabel">PANEL LCD • EF-900</span>
+          <span class="mini-clock-badge" id="miniClockSub">--:--:--</span>
+        </div>
+
+        <!-- MODO 1: SALUD / FC / IMC -->
+        <div id="panel-salud" class="mode-panel">
+          <div class="sub-lcd-title">
+            <span>01 • SALUD, IMC Y FRECUENCIA CARDÍACA</span>
+            <span>KARVONEN / TANAKA</span>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>PESO (kg)</label>
+              <input class="lcd-input" type="number" id="inPeso" value="70" step="0.1" />
+            </div>
+            <div class="lcd-field">
+              <label>ESTATURA (cm)</label>
+              <input class="lcd-input" type="number" id="inEstatura" value="172" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>EDAD (años)</label>
+              <input class="lcd-input" type="number" id="inEdad" value="16" step="1" />
+            </div>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>FC REPOSO</label>
+              <input class="lcd-input" type="number" id="inFcRep" value="65" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>ZONA %</label>
+              <select class="lcd-select" id="inFcZona">
+                <option value="0.60">60% Suave</option>
+                <option value="0.70" selected>70% Aeróbico</option>
+                <option value="0.80">80% Umbral</option>
+                <option value="0.90">90% Máximo</option>
+              </select>
+            </div>
+            <div class="lcd-field">
+              <label>PASO (cm)</label>
+              <input class="lcd-input" type="number" id="inZancada" value="74" step="1" />
+            </div>
+          </div>
+          <div class="lcd-action-row">
+            <button class="lcd-btn" onclick="calcIMC()">CALC IMC</button>
+            <button class="lcd-btn" onclick="calcFC()">FC MÁX + ZONA</button>
+            <button class="lcd-btn outline" onclick="calcHidratacion()">HIDRATACIÓN (60m)</button>
+          </div>
+          <div class="lcd-result-box" id="resSalud">IMC: 23,66 (Normal) • FCmáx Tanaka: 197 lpm • Zona 70%: 157 lpm</div>
+        </div>
+
+        <!-- MODO 2: RITMO / VELOCIDAD / TESTS -->
+        <div id="panel-ritmo" class="mode-panel hidden">
+          <div class="sub-lcd-title">
+            <span>02 • RITMO, VELOCIDAD Y TEST FÍSICOS</span>
+            <span>COOPER / PISTA</span>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>DISTANCIA (m)</label>
+              <input class="lcd-input" type="number" id="inDist" value="1000" step="10" />
+            </div>
+            <div class="lcd-field">
+              <label>MINUTOS</label>
+              <input class="lcd-input" type="number" id="inMin" value="4" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>SEGUNDOS</label>
+              <input class="lcd-input" type="number" id="inSeg" value="15" step="1" />
+            </div>
+          </div>
+          <div class="lcd-grid-2">
+            <div class="lcd-field">
+              <label>TEST COOPER 12 MIN (m)</label>
+              <input class="lcd-input" type="number" id="inCooper" value="2450" step="10" />
+            </div>
+            <div class="lcd-field">
+              <label>PASOS OBJETIVO</label>
+              <input class="lcd-input" type="number" id="inPasosObj" value="8000" step="100" />
+            </div>
+          </div>
+          <div class="lcd-action-row">
+            <button class="lcd-btn" onclick="calcRitmo()">RITMO + KM/H</button>
+            <button class="lcd-btn" onclick="calcCooper()">VO2MÁX COOPER</button>
+            <button class="lcd-btn outline" onclick="calcPasosDist()">ESTIMAR PASOS</button>
+          </div>
+          <div class="lcd-result-box" id="resRitmo">Ritmo: 4:15 min/km • Vel: 14,12 km/h (3,92 m/s)</div>
+        </div>
+
+        <!-- MODO 3: CARGA / 1RM / HIIT -->
+        <div id="panel-carga" class="mode-panel hidden">
+          <div class="sub-lcd-title">
+            <span>03 • FUERZA 1RM, VOLUMEN Y CIRCUITOS</span>
+            <span>EPLEY / HIIT</span>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>CARGA (kg)</label>
+              <input class="lcd-input" type="number" id="inCarga" value="50" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>REPS / SERIE</label>
+              <input class="lcd-input" type="number" id="inReps" value="8" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>SERIES</label>
+              <input class="lcd-input" type="number" id="inSeries" value="4" step="1" />
+            </div>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>TRABAJO (s)</label>
+              <input class="lcd-input" type="number" id="inWork" value="30" step="5" />
+            </div>
+            <div class="lcd-field">
+              <label>PAUSA (s)</label>
+              <input class="lcd-input" type="number" id="inRest" value="15" step="5" />
+            </div>
+            <div class="lcd-field">
+              <label>RONDAS</label>
+              <input class="lcd-input" type="number" id="inRondas" value="6" step="1" />
+            </div>
+          </div>
+          <div class="lcd-action-row">
+            <button class="lcd-btn" onclick="calc1RM()">CALC 1RM + %</button>
+            <button class="lcd-btn" onclick="calcVolumen()">VOLUMEN TOTAL</button>
+            <button class="lcd-btn outline" onclick="calcHIIT()">TIEMPO CIRCUITO</button>
+          </div>
+          <div class="lcd-result-box" id="resCarga">1RM Est: 63,3 kg • 75%: 47,5 kg • 85%: 53,8 kg</div>
+        </div>
+
+        <!-- MODO 4: CLASE / EQUIPOS / TORNEOS -->
+        <div id="panel-clase" class="mode-panel hidden">
+          <div class="sub-lcd-title">
+            <span>04 • GRUPOS, NOTAS Y FIXTURE TORNEO</span>
+            <span>ORGANIZACIÓN</span>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>ALUMNOS</label>
+              <input class="lcd-input" type="number" id="inAlumnos" value="29" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>EQUIPOS</label>
+              <input class="lcd-input" type="number" id="inEquipos" value="4" step="1" />
+            </div>
+            <div class="lcd-field">
+              <label>MIN/PARTIDO</label>
+              <input class="lcd-input" type="number" id="inMinPartido" value="12" step="1" />
+            </div>
+          </div>
+          <div class="lcd-grid-3">
+            <div class="lcd-field">
+              <label>PRÁCTICA (60%)</label>
+              <input class="lcd-input" type="number" id="inNotaPrac" value="8.5" step="0.1" />
+            </div>
+            <div class="lcd-field">
+              <label>ASISTENCIA (20%)</label>
+              <input class="lcd-input" type="number" id="inNotaAsis" value="9.0" step="0.1" />
+            </div>
+            <div class="lcd-field">
+              <label>ACTITUD (20%)</label>
+              <input class="lcd-input" type="number" id="inNotaAct" value="10" step="0.1" />
+            </div>
+          </div>
+          <div class="lcd-action-row">
+            <button class="lcd-btn" onclick="calcGrupos()">ARMAR GRUPOS</button>
+            <button class="lcd-btn" onclick="calcTorneo()">FIXTURE TODOS C/TODOS</button>
+            <button class="lcd-btn outline" onclick="calcNotaFinal()">NOTA FINAL</button>
+          </div>
+          <div class="lcd-result-box" id="resClase">4 equipos: 3 de 7 y 1 de 8 alumnos • 6 partidos (72 min)</div>
+        </div>
+
+        <!-- MODO 5: PLANILLA ESCOLAR Y BIBLIOTECA DE REGLAMENTOS PDF (SIN DATOS BIOMÉTRICOS) -->
+        <div id="panel-planilla" class="mode-panel hidden">
+          <div class="sub-lcd-title">
+            <span>05 • PLANILLA DE CLASE &amp; REGLAMENTOS PDF</span>
+            <span id="pdfCountBadge">12 REGL.</span>
+          </div>
+
+          <!-- SUB-SELECTOR INTERNO DE PLANILLA VS REGLAMENTOS -->
+          <div class="lcd-action-row" style="margin-top:0; margin-bottom:5px;">
+            <button class="lcd-btn" id="subTabSheetBtn" onclick="switchPlanillaSub('sheet')">PLANILLA ALUMNOS</button>
+            <button class="lcd-btn outline" id="subTabPdfBtn" onclick="switchPlanillaSub('pdfs')">REGLAMENTOS PDF (12)</button>
+            <button class="lcd-btn outline" onclick="sendSheetToTape()">PASAR A ROLLO</button>
+          </div>
+
+          <!-- SUBVISTA A: PLANILLA DE EVALUACIÓN Y ASISTENCIA -->
+          <div id="subViewSheet">
+            <div class="lcd-grid-2">
+              <div class="lcd-field">
+                <label>CURSO / PRUEBA</label>
+                <input class="lcd-input" type="text" id="sheetTitleInput" value="3° A — Velocidad / Test" onchange="saveSheetState()" />
+              </div>
+              <div class="lcd-field">
+                <label>RESUMEN</label>
+                <div class="lcd-input" id="sheetSummaryBox" style="background:rgba(19,33,17,0.12);">Pres: 4/4 • Prom: 8,38</div>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrap">
+              <table class="lcd-table">
+                <thead>
+                  <tr>
+                    <th style="width:36%;">ALUMNO/A</th>
+                    <th style="width:16%;">ASIST</th>
+                    <th style="width:20%;">MARCA</th>
+                    <th style="width:18%;">NOTA</th>
+                    <th style="width:10%;">X</th>
+                  </tr>
+                </thead>
+                <tbody id="sheetTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="lcd-action-row">
+              <button class="lcd-btn" onclick="addSheetRow()">+ ALUMNO</button>
+              <button class="lcd-btn outline" onclick="calcSheetStats()">RECALCULAR PROMEDIO</button>
+              <button class="lcd-btn outline" onclick="resetSheetRows()">REINICIAR</button>
+            </div>
+          </div>
+
+          <!-- SUBVISTA B: BIBLIOTECA DE 12 REGLAMENTOS DEPORTIVOS EN PDF -->
+          <div id="subViewPdfs" class="hidden">
+            <div class="lcd-grid-2">
+              <div class="lcd-field">
+                <label>BUSCAR DEPORTE</label>
+                <input class="lcd-input" type="text" id="pdfSearchInput" placeholder="Fútbol, Básquet, Vóley..." oninput="renderPdfList()" />
+              </div>
+              <div class="lcd-field">
+                <label>ACCIONES</label>
+                <div style="display:flex; gap:3px;">
+                  <button class="lcd-btn" style="flex:1;" onclick="addCustomPdf()">+ REGLAMENTO</button>
+                  <button class="lcd-btn outline" onclick="resetPdfLibrary()">RESTAURAR</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-list" id="pdfListContainer"></div>
+            <div class="lcd-result-box" id="pdfStatusBox">Pega el enlace .pdf de cada reglamento y toca ABRIR para consultarlo en cancha.</div>
+          </div>
+        </div>
+
+        <!-- MODO 6: CRONÓMETRO Y CUENTA REGRESIVA -->
+        <div id="panel-reloj" class="mode-panel hidden">
+          <div class="sub-lcd-title">
+            <span>06 • CRONÓMETRO &amp; CUENTA REGRESIVA</span>
+            <span id="timerStatusBadge">LISTO</span>
+          </div>
+
+          <div class="lcd-action-row" style="margin-top:0; margin-bottom:4px;">
+            <button class="lcd-btn" id="subTabSwBtn" onclick="switchRelojSub('sw')">CRONÓMETRO</button>
+            <button class="lcd-btn outline" id="subTabCdBtn" onclick="switchRelojSub('cd')">CUENTA REGRESIVA</button>
+            <button class="lcd-btn outline" onclick="sendActiveTimerToTape()">PASAR A ROLLO</button>
+          </div>
+
+          <!-- SUBVISTA A: CRONÓMETRO -->
+          <div id="subViewSw">
+            <div class="timer-display-box" id="swDisplay">00:00.00</div>
+            <div class="lcd-action-row">
+              <button class="lcd-btn" id="btnSwStart" onclick="toggleStopwatch()">INICIAR</button>
+              <button class="lcd-btn outline" onclick="lapStopwatch()">VUELTA</button>
+              <button class="lcd-btn outline" onclick="resetStopwatch()">CERO</button>
+            </div>
+            <div class="lap-list" id="swLapList">
+              <div style="text-align:center; opacity:0.65;">Sin vueltas registradas</div>
+            </div>
+          </div>
+
+          <!-- SUBVISTA B: CUENTA REGRESIVA -->
+          <div id="subViewCd" class="hidden">
+            <div class="lcd-grid-3">
+              <div class="lcd-field">
+                <label>MINUTOS</label>
+                <input class="lcd-input" type="number" id="cdMinInput" value="1" min="0" max="99" onchange="presetCountdownFromInputs()" />
+              </div>
+              <div class="lcd-field">
+                <label>SEGUNDOS</label>
+                <input class="lcd-input" type="number" id="cdSegInput" value="0" min="0" max="59" onchange="presetCountdownFromInputs()" />
+              </div>
+              <div class="lcd-field">
+                <label>RÁPIDO</label>
+                <div style="display:flex; gap:2px;">
+                  <button class="lcd-btn outline" style="flex:1; padding:3px 2px;" onclick="setQuickCd(0,30)">30s</button>
+                  <button class="lcd-btn outline" style="flex:1; padding:3px 2px;" onclick="setQuickCd(1,0)">1m</button>
+                  <button class="lcd-btn outline" style="flex:1; padding:3px 2px;" onclick="setQuickCd(3,0)">3m</button>
+                </div>
+              </div>
+            </div>
+            <div class="timer-display-box" id="cdDisplay">01:00</div>
+            <div class="lcd-action-row">
+              <button class="lcd-btn" id="btnCdStart" onclick="toggleCountdown()">INICIAR</button>
+              <button class="lcd-btn outline" onclick="resetCountdown()">REINICIAR</button>
+              <button class="lcd-btn outline" onclick="stopCountdownAlarm()">SILENCIAR</button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- MEMORIAS Y CRUCETA D-PAD -->
+    <div class="keypad-section">
+      <div class="mem-dpad-row">
+        <button class="key fn" onclick="memClear()">MC</button>
+        <button class="key fn" onclick="memRecall()">MR</button>
+        <button class="key fn" onclick="memSub()">M-</button>
+        <button class="key fn" onclick="memAdd()">M+</button>
+        <button class="key fn" onclick="showGT()">GT</button>
+        <div class="dpad-mini" title="Cruceta de navegación">
+          <span></span>
+          <button class="dpad-btn" onclick="dpadNav('up')">▲</button>
+          <span></span>
+          <button class="dpad-btn" onclick="dpadNav('left')">◀</button>
+          <button class="dpad-btn" onclick="dpadNav('ok')">●</button>
+          <button class="dpad-btn" onclick="dpadNav('right')">▶</button>
+        </div>
+      </div>
+
+      <!-- TECLADO PRINCIPAL 3D -->
+      <div class="keys-grid">
+        <button class="key ef" onclick="quickEF('IMC')">IMC</button>
+        <button class="key ef" onclick="quickEF('FC')">FC%</button>
+        <button class="key ef" onclick="quickEF('RITMO')">RITMO</button>
+        <button class="key clr" onclick="backspace()">⌫</button>
+        <button class="key clr" onclick="clearAll()">AC</button>
+
+        <button class="key" onclick="inputDigit('7')">7</button>
+        <button class="key" onclick="inputDigit('8')">8</button>
+        <button class="key" onclick="inputDigit('9')">9</button>
+        <button class="key op" onclick="inputOp('/')">÷</button>
+        <button class="key op" onclick="applyPercent()">%</button>
+
+        <button class="key" onclick="inputDigit('4')">4</button>
+        <button class="key" onclick="inputDigit('5')">5</button>
+        <button class="key" onclick="inputDigit('6')">6</button>
+        <button class="key op" onclick="inputOp('*')">×</button>
+        <button class="key op" onclick="applySqrt()">√x</button>
+
+        <button class="key" onclick="inputDigit('1')">1</button>
+        <button class="key" onclick="inputDigit('2')">2</button>
+        <button class="key" onclick="inputDigit('3')">3</button>
+        <button class="key op" onclick="inputOp('-')">−</button>
+        <button class="key op" onclick="toggleSign()">+/−</button>
+
+        <button class="key" onclick="inputDigit('0')">0</button>
+        <button class="key" onclick="inputDigit('00')">00</button>
+        <button class="key" onclick="inputDecimal()">.</button>
+        <button class="key op" onclick="inputOp('+')">+</button>
+        <button class="key eq" onclick="calculateEqual()">=</button>
+      </div>
+    </div>
+
+    <!-- PIE DE CARCASA -->
+    <div class="chassis-footer">
+      <span>INTELLI EF-900 • POCKET SPORTS LAB</span>
+      <span>© Copyright Carlos Molina</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ================= ESTADO GLOBAL ================= */
+  const TAPE_STORAGE_KEY = 'intelli_ef_tape_v1';
+
+  function loadSavedTape() {
+    try {
+      const raw = localStorage.getItem(TAPE_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(item =>
+          item &&
+          typeof item.time === 'string' &&
+          typeof item.label === 'string' &&
+          (typeof item.value === 'string' || typeof item.value === 'number')
+        )
+        .map(item => ({
+          time: item.time,
+          label: item.label,
+          value: String(item.value),
+          isTotal: Boolean(item.isTotal)
+        }));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveTapeToStorage() {
+    try {
+      localStorage.setItem(TAPE_STORAGE_KEY, JSON.stringify(state.tape));
+    } catch (e) {}
+  }
+
+  const state = {
+    current: '0',
+    prev: null,
+    op: null,
+    resetNext: false,
+    memory: 0,
+    gt: 0,
+    sepMode: 'AR',     // AR (1.234,56) | US (1,234.56) | NONE (1234,56)
+    decMode: 2,        // 'F' | 2 | 4
+    theme: 'green',    // green | amber
+    sound: true,
+    tapeMode: 'hidden',// hidden | top | solo
+    tape: loadSavedTape(),
+    activeMode: 'salud',
+    planillaSub: 'sheet',
+    steps: 0,
+    sensorActive: false,
+    lastAccelPeak: 0
+  };
+
+  const DEFAULT_PDFS = [
+    { id: 'fut', sport: 'Fútbol (IFAB / FIFA)', url: 'https://downloads.theifab.com/downloads/reglas-de-juego-2024-25?l=es' },
+    { id: 'basq1', sport: 'Reglas Oficiales FIBA 2026', url: 'https://drive.google.com/file/d/1jRfszyssamEbbRU7qnQKcrJZ6C0x2KTp/view' },
+    { id: 'basq2', sport: 'Interpretac. Of. de las Reglas FIBA 2026', url: 'https://drive.google.com/file/d/1kKJscF2mLoROOlV6tXFYG03C_PL89oMN/view' },
+    { id: 'basq3', sport: 'Cambios Reglas Oficiales FIBA 2026', url: 'https://drive.google.com/file/d/1VgnTtSsLKd35LLqw4quyapgAT7SKZHuu/view' },
+    { id: 'vol', sport: 'Vóleibol (FIVB Reglas Oficiales)', url: 'https://drive.google.com/file/d/1ahkpWIi4pvAmZMfZbNEC5tkb_MWSql6S/view' },
+    { id: 'hand', sport: 'Handball / Balonmano (IHF)', url: '' },
+    { id: 'atl', sport: 'Atletismo (World Athletics)', url: '' },
+    { id: 'nat', sport: 'Natación (World Aquatics)', url: '' },
+    { id: 'ten', sport: 'Tenis (ITF Reglas de Juego)', url: '' },
+    { id: 'hoc', sport: 'Hockey sobre Césped (FIH)', url: '' },
+    { id: 'rug', sport: 'Rugby (World Rugby)', url: '' },
+    { id: 'jud', sport: 'Judo / Deportes de Combate', url: '' }
+  ];
+
+  const DEFAULT_SHEET = [
+    { name: 'Acosta, Lucas', present: true, mark: '13.2s', score: 8.5 },
+    { name: 'Benítez, Sofía', present: true, mark: '12.8s', score: 9.0 },
+    { name: 'Díaz, Mateo', present: true, mark: '14.1s', score: 7.5 },
+    { name: 'Gómez, Valentina', present: true, mark: '13.0s', score: 8.5 }
+  ];
+
+  let pdfLibrary = JSON.parse(localStorage.getItem('intelli_ef_pdfs_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_PDFS));
+  let sheetRows = JSON.parse(localStorage.getItem('intelli_ef_sheet_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_SHEET));
+  const savedTitle = localStorage.getItem('intelli_ef_sheet_title_v1');
+
+  /* ================= AUDIO TÁCTIL ================= */
+  let audioCtx = null;
+  function beep(freq = 880, dur = 0.025) {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.value = 0.04;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  /* ================= FORMATEO NUMÉRICO ================= */
+  function formatNumber(val) {
+    if (val === 'Error' || isNaN(Number(val))) return 'Error';
+    const num = Number(val);
+    let fixed;
+    if (state.decMode === 'F') {
+      fixed = String(Math.round(num * 1e6) / 1e6);
+    } else {
+      fixed = num.toFixed(state.decMode);
+    }
+    const parts = fixed.split('.');
+    let intPart = parts[0];
+    const decPart = parts[1];
+
+    if (state.sepMode === 'AR') {
+      intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return decPart !== undefined ? `${intPart},${decPart}` : intPart;
+    } else if (state.sepMode === 'US') {
+      intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return decPart !== undefined ? `${intPart}.${decPart}` : intPart;
+    } else {
+      return decPart !== undefined ? `${intPart},${decPart}` : intPart;
+    }
+  }
+
+  function updateDisplay(unitText) {
+    const disp = document.getElementById('lcdDisplay');
+    const raw = state.current;
+    if (raw.endsWith('.')) {
+      disp.textContent = formatNumber(raw.slice(0, -1)) + (state.sepMode === 'US' ? '.' : ',');
+    } else {
+      disp.textContent = formatNumber(raw);
+    }
+    if (unitText) document.getElementById('lcdUnit').textContent = unitText;
+    document.getElementById('indMem').textContent = `M:${formatNumber(state.memory)}`;
+    document.getElementById('indMem').classList.toggle('on', state.memory !== 0);
+    document.getElementById('lcdInfoRight').textContent = `GT: ${formatNumber(state.gt)}`;
+    document.getElementById('indTapeCount').textContent = `ROLLO: ${state.tape.length}`;
+  }
+
+  /* ================= CONTROLES SUPERIORES ================= */
+  function setTapeMode(mode) {
+    beep(740);
+    state.tapeMode = mode;
+    const shell = document.getElementById('appShell');
+    const wrap = document.getElementById('tapeWrapper');
+    shell.classList.remove('solo-tape');
+    wrap.classList.remove('visible');
+
+    document.getElementById('btnTapeSolo').classList.toggle('active', mode === 'solo');
+    document.getElementById('btnTapeTop').classList.toggle('active', mode === 'top');
+    document.getElementById('btnTapeHide').classList.toggle('active', mode === 'hidden');
+
+    if (mode === 'solo') {
+      shell.classList.add('solo-tape');
+      wrap.classList.add('visible');
+    } else if (mode === 'top') {
+      wrap.classList.add('visible');
+    }
+  }
+
+  function toggleTheme() {
+    beep(820);
+    state.theme = state.theme === 'green' ? 'amber' : 'green';
+    document.body.classList.toggle('theme-amber', state.theme === 'amber');
+    document.getElementById('btnTheme').textContent = state.theme === 'green' ? 'LCD: VERDE' : 'LCD: ÁMBAR';
+  }
+
+  function cycleSep() {
+    beep(780);
+    const order = ['AR', 'US', 'NONE'];
+    state.sepMode = order[(order.indexOf(state.sepMode) + 1) % order.length];
+    document.getElementById('btnSep').textContent = `SEP: ${state.sepMode === 'NONE' ? 'S/MIL' : state.sepMode}`;
+    updateDisplay();
+  }
+
+  function cycleDec() {
+    beep(780);
+    const order = [2, 4, 'F'];
+    state.decMode = order[(order.indexOf(state.decMode) + 1) % order.length];
+    document.getElementById('btnDec').textContent = `DEC: ${state.decMode}`;
+    updateDisplay();
+  }
+
+  function toggleSound() {
+    state.sound = !state.sound;
+    document.getElementById('btnSound').textContent = state.sound ? 'SONIDO: ON' : 'SONIDO: OFF';
+    if (state.sound) beep(920);
+  }
+
+  /* ================= ROLLO DE PAPEL TÉRMICO ================= */
+  function addTapeEntry(label, value, isTotal = false) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    state.tape.push({ time: `${hh}:${mm}`, label, value, isTotal });
+    saveTapeToStorage();
+    renderTape();
+    updateDisplay();
+  }
+
+  function renderTape() {
+    const box = document.getElementById('tapeScroll');
+    if (state.tape.length === 0) {
+      box.innerHTML = '<div style="color:#64748b; text-align:center; padding:10px 0;">— ROLLO TÉRMICO VACÍO —</div>';
+      return;
+    }
+    box.innerHTML = state.tape.map(item => `
+      <div class="tape-line ${item.isTotal ? 'total' : ''}">
+        <span class="tape-lbl">[${item.time}] ${escapeHtml(item.label)}</span>
+        <span class="tape-val">${escapeHtml(String(item.value))}</span>
+      </div>
+    `).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function addNoteToTape() {
+    const inp = document.getElementById('tapeNoteInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    beep(860);
+    addTapeEntry('NOTA', txt, false);
+    inp.value = '';
+  }
+
+  function clearTape() {
+    beep(520);
+    state.tape = [];
+    saveTapeToStorage();
+    renderTape();
+    updateDisplay();
+  }
+
+  function copyTape() {
+    beep(840);
+    const lines = state.tape.map(t => `[${t.time}] ${t.label}: ${t.value}`).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(lines || 'Rollo vacío');
+    document.getElementById('lcdExpr').textContent = 'ROLLO COPIADO AL PORTAPAPELES';
+  }
+
+  function exportTapeTXT() {
+    beep(840);
+    const header = 'INTELLI EF-900 — REGISTRO DE EDUCACIÓN FÍSICA\n==============================================\n';
+    const body = state.tape.map(t => `[${t.time}] ${t.label}: ${t.value}`).join('\n') || 'Sin registros';
+    const blob = new Blob([header + body], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'intelli_ef_900_rollo.txt';
+    a.click();
+  }
+
+  function exportTapePDF() {
+    beep(900);
+    const win = window.open('', '_blank', 'width=680,height=800');
+    if (!win) {
+      alert('Permite ventanas emergentes para imprimir o guardar el PDF del rollo.');
+      return;
+    }
+    const rows = state.tape.map(t => `
+      <tr>
+        <td style="padding:5px; border-bottom:1px dotted #94a3b8;">${t.time}</td>
+        <td style="padding:5px; border-bottom:1px dotted #94a3b8;">${escapeHtml(t.label)}</td>
+        <td style="padding:5px; border-bottom:1px dotted #94a3b8; text-align:right; font-weight:bold;">${escapeHtml(String(t.value))}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="3" style="padding:10px; text-align:center;">Sin registros en el rollo</td></tr>';
+
+    win.document.write(`
+      <html><head><title>Rollo INTELLI EF-900</title></head>
+      <body style="font-family: 'JetBrains Mono', monospace; padding:24px; color:#0f172a;">
+        <h2 style="margin:0 0 4px;">INTELLI EF-900 — EDUCACIÓN FÍSICA</h2>
+        <p style="margin:0 0 14px; font-size:12px;">Comprobante de Evaluación, Entrenamiento y Pasos • ${new Date().toLocaleString()}</p>
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead>
+            <tr style="background:#e2e8f0;">
+              <th style="padding:6px; text-align:left;">HORA</th>
+              <th style="padding:6px; text-align:left;">DETALLE / PRUEBA</th>
+              <th style="padding:6px; text-align:right;">VALOR</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p style="margin-top:18px; font-size:11px; color:#475569;">© Copyright Carlos Molina — INTELLI EF-900</p>
+        <script>window.onload = function(){ window.print(); };<\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
+
+  /* ================= CUENTA PASOS EN VIVO ================= */
+  function updateStepUI() {
+    const zancadaCm = parseFloat(document.getElementById('inZancada')?.value) || 74;
+    const peso = parseFloat(document.getElementById('inPeso')?.value) || 70;
+    const distKm = (state.steps * (zancadaCm / 100)) / 1000;
+    const kcal = Math.round(distKm * peso * 0.78);
+    document.getElementById('stepCountVal').textContent = state.steps.toLocaleString('es-AR');
+    document.getElementById('stepMetricsVal').textContent = `${distKm.toFixed(2).replace('.', ',')} km • ${kcal} kcal`;
+  }
+
+  function addSteps(n) {
+    beep(980, 0.018);
+    state.steps += n;
+    updateStepUI();
+  }
+
+  function resetSteps() {
+    beep(540);
+    state.steps = 0;
+    updateStepUI();
+  }
+
+  function sendStepsToTape() {
+    beep(860);
+    const zancadaCm = parseFloat(document.getElementById('inZancada')?.value) || 74;
+    const distKm = ((state.steps * (zancadaCm / 100)) / 1000).toFixed(2).replace('.', ',');
+    addTapeEntry(`Cuenta Pasos (${distKm} km)`, `${state.steps} pasos`, true);
+    state.current = String(state.steps);
+    updateDisplay('PASOS');
+  }
+
+  function handleMotion(e) {
+    if (!state.sensorActive) return;
+    const acc = e.accelerationIncludingGravity || e.acceleration;
+    if (!acc) return;
+    const mag = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
+    const now = Date.now();
+    if (mag > 11.8 && now - state.lastAccelPeak > 340) {
+      state.lastAccelPeak = now;
+      state.steps += 1;
+      updateStepUI();
+    }
+  }
+
+  async function togglePedometerSensor() {
+    beep(840);
+    const badge = document.getElementById('indStepSensor');
+    const btn = document.getElementById('btnSensorToggle');
+    if (state.sensorActive) {
+      state.sensorActive = false;
+      window.removeEventListener('devicemotion', handleMotion);
+      badge.textContent = 'PASOS: MANUAL';
+      badge.classList.remove('on');
+      btn.textContent = 'SENSOR';
+      return;
+    }
+    try {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        const perm = await DeviceMotionEvent.requestPermission();
+        if (perm !== 'granted') {
+          document.getElementById('lcdExpr').textContent = 'PERMISO SENSOR DENEGADO (USA +1/+10)';
+          return;
+        }
+      }
+      state.sensorActive = true;
+      window.addEventListener('devicemotion', handleMotion);
+      badge.textContent = 'PASOS: SENSOR ON';
+      badge.classList.add('on');
+      btn.textContent = 'PARAR';
+      document.getElementById('lcdExpr').textContent = 'ACELERÓMETRO ACTIVO — CAMINA CON EL MÓVIL';
+    } catch (err) {
+      document.getElementById('lcdExpr').textContent = 'USA BOTONES +1 / +10 / +100';
+    }
+  }
+
+  /* ================= CAMBIO DE MODOS ================= */
+  const MODE_LABELS = {
+    salud: 'SALUD / FC',
+    ritmo: 'RITMO / TESTS',
+    carga: 'CARGA / 1RM',
+    clase: 'CLASE / TORNEO',
+    planilla: 'PLANILLA / PDF',
+    reloj: 'CRONO / TEMPOR.'
+  };
+
+  function switchMode(mode) {
+    beep(760);
+    state.activeMode = mode;
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
+    const target = document.getElementById(`panel-${mode}`);
+    if (target) target.classList.remove('hidden');
+
+    document.getElementById('indMode').textContent = MODE_LABELS[mode] || mode.toUpperCase();
+    document.getElementById('lcdExpr').textContent = `MODO ACTIVO: ${MODE_LABELS[mode]}`;
+  }
+
+  /* ================= CÁLCULOS DE EDUCACIÓN FÍSICA ================= */
+  function calcIMC() {
+    beep(880);
+    const peso = parseFloat(document.getElementById('inPeso').value) || 0;
+    const estM = (parseFloat(document.getElementById('inEstatura').value) || 0) / 100;
+    if (peso <= 0 || estM <= 0) return;
+    const imc = peso / (estM * estM);
+    let cat = 'Normal';
+    if (imc < 18.5) cat = 'Bajo peso';
+    else if (imc < 25) cat = 'Normal';
+    else if (imc < 30) cat = 'Sobrepeso';
+    else cat = 'Obesidad';
+
+    const txt = `IMC: ${imc.toFixed(2).replace('.', ',')} (${cat})`;
+    document.getElementById('resSalud').textContent = txt;
+    document.getElementById('lcdInfoLeft').textContent = txt;
+    state.current = String(imc);
+    updateDisplay('IMC');
+    addTapeEntry(`IMC (${peso}kg / ${estM.toFixed(2)}m)`, `${imc.toFixed(2).replace('.', ',')} (${cat})`);
+  }
+
+  function calcFC() {
+    beep(880);
+    const edad = parseFloat(document.getElementById('inEdad').value) || 16;
+    const fcRep = parseFloat(document.getElementById('inFcRep').value) || 65;
+    const zona = parseFloat(document.getElementById('inFcZona').value) || 0.70;
+    const fcMax = Math.round(208 - 0.7 * edad); // Tanaka
+    const fcObj = Math.round(fcRep + zona * (fcMax - fcRep)); // Karvonen
+    const pct = Math.round(zona * 100);
+
+    const txt = `FCmáx: ${fcMax} lpm • Zona ${pct}% (Karvonen): ${fcObj} lpm`;
+    document.getElementById('resSalud').textContent = txt;
+    document.getElementById('lcdInfoLeft').textContent = `FCmáx ${fcMax} • Obj ${fcObj} lpm`;
+    state.current = String(fcObj);
+    updateDisplay('LPM');
+    addTapeEntry(`FC ${pct}% (Edad ${edad}, Rep ${fcRep})`, `${fcObj} lpm (Máx ${fcMax})`);
+  }
+
+  function calcHidratacion() {
+    beep(860);
+    const peso = parseFloat(document.getElementById('inPeso').value) || 70;
+    const ml = Math.round(peso * 8.5); // ~500-700 ml/h orientativo
+    const txt = `Reposición orientativa (60 min): ${ml} ml (${(ml/1000).toFixed(2).replace('.', ',')} L)`;
+    document.getElementById('resSalud').textContent = txt;
+    state.current = String(ml);
+    updateDisplay('ML');
+    addTapeEntry(`Hidratación 60min (${peso}kg)`, `${ml} ml`);
+  }
+
+  function calcRitmo() {
+    beep(880);
+    const dist = parseFloat(document.getElementById('inDist').value) || 0;
+    const min = parseFloat(document.getElementById('inMin').value) || 0;
+    const seg = parseFloat(document.getElementById('inSeg').value) || 0;
+    const totalSeg = min * 60 + seg;
+    if (dist <= 0 || totalSeg <= 0) return;
+
+    const ms = dist / totalSeg;
+    const kmh = ms * 3.6;
+    const segPorKm = totalSeg / (dist / 1000);
+    const rMin = Math.floor(segPorKm / 60);
+    const rSeg = Math.round(segPorKm % 60);
+    const ritmoStr = `${rMin}:${String(rSeg).padStart(2, '0')} min/km`;
+
+    const txt = `Ritmo: ${ritmoStr} • Vel: ${kmh.toFixed(2).replace('.', ',')} km/h (${ms.toFixed(2).replace('.', ',')} m/s)`;
+    document.getElementById('resRitmo').textContent = txt;
+    document.getElementById('lcdInfoLeft').textContent = `${ritmoStr} • ${kmh.toFixed(1)} km/h`;
+    state.current = String(kmh);
+    updateDisplay('KM/H');
+    addTapeEntry(`Carrera ${dist}m (${min}:${String(seg).padStart(2,'0')})`, `${ritmoStr} | ${kmh.toFixed(2)} km/h`);
+  }
+
+  function calcCooper() {
+    beep(880);
+    const d = parseFloat(document.getElementById('inCooper').value) || 0;
+    if (d <= 0) return;
+    const vo2 = (d - 504.9) / 44.73;
+    const txt = `Test Cooper (${d} m) → VO2máx est.: ${vo2.toFixed(1).replace('.', ',')} ml/kg/min`;
+    document.getElementById('resRitmo').textContent = txt;
+    state.current = String(vo2);
+    updateDisplay('VO2');
+    addTapeEntry(`Test Cooper (${d} m)`, `${vo2.toFixed(1)} ml/kg/min`);
+  }
+
+  function calcPasosDist() {
+    beep(860);
+    const pasos = parseFloat(document.getElementById('inPasosObj').value) || 0;
+    const zancada = parseFloat(document.getElementById('inZancada')?.value) || 74;
+    const km = (pasos * (zancada / 100)) / 1000;
+    const txt = `${pasos} pasos (zancada ${zancada}cm) = ${km.toFixed(2).replace('.', ',')} km`;
+    document.getElementById('resRitmo').textContent = txt;
+    state.current = String(km);
+    updateDisplay('KM');
+    addTapeEntry(`Est. ${pasos} pasos`, `${km.toFixed(2)} km`);
+  }
+
+  function calc1RM() {
+    beep(880);
+    const w = parseFloat(document.getElementById('inCarga').value) || 0;
+    const r = parseFloat(document.getElementById('inReps').value) || 1;
+    const rm = w * (1 + r / 30);
+    const p70 = (rm * 0.7).toFixed(1).replace('.', ',');
+    const p80 = (rm * 0.8).toFixed(1).replace('.', ',');
+    const p90 = (rm * 0.9).toFixed(1).replace('.', ',');
+    const txt = `1RM (Epley): ${rm.toFixed(1).replace('.', ',')} kg | 70%: ${p70} | 80%: ${p80} | 90%: ${p90}`;
+    document.getElementById('resCarga').textContent = txt;
+    state.current = String(rm);
+    updateDisplay('1RM');
+    addTapeEntry(`1RM (${w}kg x ${r})`, `${rm.toFixed(1)} kg`);
+  }
+
+  function calcVolumen() {
+    beep(860);
+    const w = parseFloat(document.getElementById('inCarga').value) || 0;
+    const r = parseFloat(document.getElementById('inReps').value) || 0;
+    const s = parseFloat(document.getElementById('inSeries').value) || 0;
+    const vol = w * r * s;
+    const txt = `Volumen total: ${s}×${r}×${w}kg = ${vol} kg movilizados`;
+    document.getElementById('resCarga').textContent = txt;
+    state.current = String(vol);
+    updateDisplay('KG');
+    addTapeEntry(`Volumen (${s}x${r}x${w}kg)`, `${vol} kg`);
+  }
+
+  function calcHIIT() {
+    beep(860);
+    const work = parseFloat(document.getElementById('inWork').value) || 0;
+    const rest = parseFloat(document.getElementById('inRest').value) || 0;
+    const rondas = parseFloat(document.getElementById('inRondas').value) || 0;
+    const totSeg = (work + rest) * rondas;
+    const m = Math.floor(totSeg / 60);
+    const s = totSeg % 60;
+    const txt = `HIIT ${work}s/${rest}s × ${rondas} rondas = ${m}m ${s}s (${totSeg}s)`;
+    document.getElementById('resCarga').textContent = txt;
+    state.current = String(totSeg);
+    updateDisplay('SEG');
+    addTapeEntry(`Circuito HIIT (${rondas} rdas)`, `${m}m ${s}s`);
+  }
+
+  function calcGrupos() {
+    beep(880);
+    const al = parseInt(document.getElementById('inAlumnos').value, 10) || 0;
+    const eq = parseInt(document.getElementById('inEquipos').value, 10) || 1;
+    const base = Math.floor(al / eq);
+    const resto = al % eq;
+    const txt = `${al} alumnos en ${eq} equipos: ${eq - resto} de ${base} y ${resto} de ${base + 1}`;
+    document.getElementById('resClase').textContent = txt;
+    state.current = String(base);
+    updateDisplay('AL/EQ');
+    addTapeEntry(`Grupos (${al} al / ${eq} eq)`, `${base} a ${base + (resto ? 1 : 0)} por eq.`);
+  }
+
+  function calcTorneo() {
+    beep(880);
+    const eq = parseInt(document.getElementById('inEquipos').value, 10) || 2;
+    const minP = parseInt(document.getElementById('inMinPartido').value, 10) || 10;
+    const partidos = (eq * (eq - 1)) / 2;
+    const totalMin = partidos * minP;
+    const txt = `Todos c/Todos (${eq} eq): ${partidos} partidos • ${totalMin} min totales`;
+    document.getElementById('resClase').textContent = txt;
+    state.current = String(partidos);
+    updateDisplay('PART');
+    addTapeEntry(`Fixture ${eq} equipos`, `${partidos} part. (${totalMin}m)`);
+  }
+
+  function calcNotaFinal() {
+    beep(880);
+    const p = parseFloat(document.getElementById('inNotaPrac').value) || 0;
+    const a = parseFloat(document.getElementById('inNotaAsis').value) || 0;
+    const c = parseFloat(document.getElementById('inNotaAct').value) || 0;
+    const nota = p * 0.6 + a * 0.2 + c * 0.2;
+    const txt = `Calificación ponderada (60/20/20): ${nota.toFixed(2).replace('.', ',')}`;
+    document.getElementById('resClase').textContent = txt;
+    state.current = String(nota);
+    updateDisplay('NOTA');
+    addTapeEntry(`Nota EF (P:${p} A:${a} Act:${c})`, nota.toFixed(2).replace('.', ','), true);
+  }
+
+  function quickEF(kind) {
+    if (kind === 'IMC') { switchMode('salud'); calcIMC(); }
+    if (kind === 'FC') { switchMode('salud'); calcFC(); }
+    if (kind === 'RITMO') { switchMode('ritmo'); calcRitmo(); }
+  }
+
+  /* ================= MODO 5: PLANILLA Y REGLAMENTOS PDF ================= */
+  function switchPlanillaSub(sub) {
+    beep(780);
+    state.planillaSub = sub;
+    document.getElementById('subViewSheet').classList.toggle('hidden', sub !== 'sheet');
+    document.getElementById('subViewPdfs').classList.toggle('hidden', sub !== 'pdfs');
+    document.getElementById('subTabSheetBtn').classList.toggle('outline', sub !== 'sheet');
+    document.getElementById('subTabPdfBtn').classList.toggle('outline', sub !== 'pdfs');
+  }
+
+  function saveSheetState() {
+    localStorage.setItem('intelli_ef_sheet_v1', JSON.stringify(sheetRows));
+    localStorage.setItem('intelli_ef_sheet_title_v1', document.getElementById('sheetTitleInput').value);
+    calcSheetStats();
+  }
+
+  function renderSheet() {
+    const tbody = document.getElementById('sheetTableBody');
+    tbody.innerHTML = sheetRows.map((row, idx) => `
+      <tr>
+        <td><input class="tbl-inp" type="text" value="${escapeHtml(row.name)}" onchange="updateSheetRow(${idx}, 'name', this.value)" /></td>
+        <td style="text-align:center;">
+          <button class="lcd-btn ${row.present ? '' : 'outline'}" onclick="toggleSheetPresent(${idx})">${row.present ? 'P' : 'A'}</button>
+        </td>
+        <td><input class="tbl-inp" type="text" value="${escapeHtml(row.mark)}" onchange="updateSheetRow(${idx}, 'mark', this.value)" /></td>
+        <td><input class="tbl-inp" type="number" step="0.1" value="${row.score}" onchange="updateSheetRow(${idx}, 'score', parseFloat(this.value)||0)" /></td>
+        <td style="text-align:center;"><button class="lcd-btn outline" onclick="removeSheetRow(${idx})">×</button></td>
+      </tr>
+    `).join('');
+    calcSheetStats();
+  }
+
+  function updateSheetRow(idx, field, val) {
+    sheetRows[idx][field] = val;
+    saveSheetState();
+  }
+
+  function toggleSheetPresent(idx) {
+    beep(820);
+    sheetRows[idx].present = !sheetRows[idx].present;
+    saveSheetState();
+    renderSheet();
+  }
+
+  function addSheetRow() {
+    beep(840);
+    sheetRows.push({ name: `Alumno/a ${sheetRows.length + 1}`, present: true, mark: '-', score: 8.0 });
+    saveSheetState();
+    renderSheet();
+  }
+
+  function removeSheetRow(idx) {
+    beep(620);
+    sheetRows.splice(idx, 1);
+    saveSheetState();
+    renderSheet();
+  }
+
+  function resetSheetRows() {
+    beep(600);
+    sheetRows = JSON.parse(JSON.stringify(DEFAULT_SHEET));
+    saveSheetState();
+    renderSheet();
+  }
+
+  function calcSheetStats() {
+    const total = sheetRows.length;
+    const pres = sheetRows.filter(r => r.present).length;
+    const sum = sheetRows.reduce((acc, r) => acc + (Number(r.score) || 0), 0);
+    const avg = total ? (sum / total).toFixed(2).replace('.', ',') : '0,00';
+    document.getElementById('sheetSummaryBox').textContent = `Pres: ${pres}/${total} • Prom: ${avg}`;
+  }
+
+  function sendSheetToTape() {
+    beep(880);
+    const title = document.getElementById('sheetTitleInput').value || 'Planilla EF';
+    addTapeEntry(`PLANILLA: ${title}`, document.getElementById('sheetSummaryBox').textContent, true);
+    sheetRows.forEach(r => {
+      addTapeEntry(`${r.name} [${r.present ? 'P' : 'A'}]`, `${r.mark} | Nota: ${r.score}`);
+    });
+  }
+
+  function savePdfLibrary() {
+    localStorage.setItem('intelli_ef_pdfs_v1', JSON.stringify(pdfLibrary));
+    document.getElementById('pdfCountBadge').textContent = `${pdfLibrary.length} REGL.`;
+  }
+
+  function renderPdfList() {
+    const q = (document.getElementById('pdfSearchInput')?.value || '').toLowerCase().trim();
+    const container = document.getElementById('pdfListContainer');
+    const filtered = pdfLibrary.filter(item =>
+      item.sport.toLowerCase().includes(q) || (item.url && item.url.toLowerCase().includes(q))
+    );
+    document.getElementById('pdfCountBadge').textContent = `${pdfLibrary.length} REGL.`;
+
+    container.innerHTML = filtered.map(item => {
+      const hasUrl = item.url && item.url.trim().length > 0;
+      return `
+        <div class="pdf-item">
+          <div class="pdf-item-top">
+            <span>${escapeHtml(item.sport)}</span>
+            <span class="lcd-badge ${hasUrl ? 'on' : ''}">${hasUrl ? 'PDF LISTO' : 'SIN LINK'}</span>
+          </div>
+          <div class="pdf-url-row">
+            <input class="tbl-inp" type="url" value="${escapeHtml(item.url || '')}"
+              placeholder="Pegar link https://...reglamento.pdf"
+              onchange="updatePdfUrl('${item.id}', this.value)" />
+            <button class="lcd-btn ${hasUrl ? '' : 'outline'}" onclick="openPdfLink('${item.id}')">ABRIR</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updatePdfUrl(id, url) {
+    const item = pdfLibrary.find(p => p.id === id);
+    if (!item) return;
+    item.url = url.trim();
+    savePdfLibrary();
+    renderPdfList();
+    document.getElementById('pdfStatusBox').textContent = `Guardado enlace para: ${item.sport}`;
+  }
+
+  function openPdfLink(id) {
+    beep(880);
+    const item = pdfLibrary.find(p => p.id === id);
+    if (!item || !item.url) {
+      document.getElementById('pdfStatusBox').textContent = `Falta pegar el enlace PDF de "${item ? item.sport : 'este deporte'}".`;
+      return;
+    }
+    addTapeEntry('Consulta Reglamento', item.sport);
+    window.open(item.url, '_blank', 'noopener,noreferrer');
+  }
+
+  function addCustomPdf() {
+    beep(840);
+    const name = prompt('Nombre del deporte o reglamento (ej. Futsal AFA, Softbol, Gimnasia):');
+    if (!name || !name.trim()) return;
+    const url = prompt('Pega el enlace al PDF (puedes dejarlo vacío y pegarlo después):') || '';
+    pdfLibrary.push({ id: 'custom_' + Date.now(), sport: name.trim(), url: url.trim() });
+    savePdfLibrary();
+    renderPdfList();
+  }
+
+  function resetPdfLibrary() {
+    beep(600);
+    pdfLibrary = JSON.parse(JSON.stringify(DEFAULT_PDFS));
+    savePdfLibrary();
+    renderPdfList();
+    document.getElementById('pdfStatusBox').textContent = 'Biblioteca restaurada con Fútbol (IFAB) y 11 deportes más.';
+  }
+
+  /* ================= CALCULADORA ESTÁNDAR Y MEMORIAS ================= */
+  function inputDigit(d) {
+    beep(800, 0.02);
+    if (state.current === 'Error' || state.resetNext) {
+      state.current = d === '00' ? '0' : d;
+      state.resetNext = false;
+    } else if (state.current === '0') {
+      state.current = d === '00' ? '0' : d;
+    } else if (state.current.length < 14) {
+      state.current += d;
+    }
+    updateDisplay('VAL');
+  }
+
+  function inputDecimal() {
+    beep(800, 0.02);
+    if (state.current === 'Error' || state.resetNext) {
+      state.current = '0.';
+      state.resetNext = false;
+    } else if (!state.current.includes('.')) {
+      state.current += '.';
+    }
+    updateDisplay();
+  }
+
+  function inputOp(nextOp) {
+    beep(740, 0.025);
+    const val = parseFloat(state.current);
+    if (isNaN(val)) return;
+    if (state.op && !state.resetNext) {
+      calculateEqual(true);
+    } else {
+      state.prev = val;
+    }
+    state.op = nextOp;
+    state.resetNext = true;
+    const sym = { '+': '+', '-': '−', '*': '×', '/': '÷' }[nextOp] || nextOp;
+    document.getElementById('lcdExpr').textContent = `${formatNumber(state.prev)} ${sym}`;
+  }
+
+  function calculateEqual(chain = false) {
+    beep(920, 0.03);
+    if (!state.op || state.prev === null) return;
+    const curr = parseFloat(state.current);
+    const sym = { '+': '+', '-': '−', '*': '×', '/': '÷' }[state.op] || state.op;
+    let res = 0;
+
+    if (state.op === '+') res = state.prev + curr;
+    if (state.op === '-') res = state.prev - curr;
+    if (state.op === '*') res = state.prev * curr;
+    if (state.op === '/') {
+      if (curr === 0) {
+        state.current = 'Error';
+        state.op = null;
+        state.prev = null;
+        updateDisplay();
+        return;
+      }
+      res = state.prev / curr;
+    }
+
+    const exprStr = `${formatNumber(state.prev)} ${sym} ${formatNumber(curr)}`;
+    addTapeEntry(exprStr, formatNumber(res), !chain);
+
+    if (!chain) {
+      state.gt += res;
+      document.getElementById('lcdExpr').textContent = `${exprStr} =`;
+      state.op = null;
+      state.prev = null;
+    } else {
+      state.prev = res;
+    }
+    state.current = String(res);
+    state.resetNext = true;
+    updateDisplay('RES');
+  }
+
+  function applyPercent() {
+    beep(820);
+    const curr = parseFloat(state.current) || 0;
+    if (state.prev !== null && state.op) {
+      state.current = String((state.prev * curr) / 100);
+    } else {
+      state.current = String(curr / 100);
+    }
+    updateDisplay('%');
+  }
+
+  function applySqrt() {
+    beep(820);
+    const curr = parseFloat(state.current) || 0;
+    if (curr < 0) { state.current = 'Error'; updateDisplay(); return; }
+    const res = Math.sqrt(curr);
+    addTapeEntry(`√(${formatNumber(curr)})`, formatNumber(res));
+    state.current = String(res);
+    state.resetNext = true;
+    updateDisplay('√');
+  }
+
+  function toggleSign() {
+    beep(760);
+    if (state.current === '0' || state.current === 'Error') return;
+    state.current = state.current.startsWith('-') ? state.current.slice(1) : '-' + state.current;
+    updateDisplay();
+  }
+
+  function backspace() {
+    beep(640);
+    if (state.resetNext || state.current === 'Error') {
+      state.current = '0';
+      state.resetNext = false;
+    } else {
+      state.current = state.current.length > 1 ? state.current.slice(0, -1) : '0';
+      if (state.current === '-') state.current = '0';
+    }
+    updateDisplay();
+  }
+
+  function clearAll() {
+    beep(560);
+    state.current = '0';
+    state.prev = null;
+    state.op = null;
+    state.resetNext = false;
+    document.getElementById('lcdExpr').textContent = 'LISTO • EDUCACIÓN FÍSICA';
+    updateDisplay('VAL');
+  }
+
+  /* MEMORIAS */
+  function memClear() { beep(640); state.memory = 0; updateDisplay(); }
+  function memRecall() { beep(840); state.current = String(state.memory); state.resetNext = true; updateDisplay('MR'); }
+  function memAdd() { beep(860); state.memory += parseFloat(state.current) || 0; state.resetNext = true; updateDisplay('M+'); }
+  function memSub() { beep(760); state.memory -= parseFloat(state.current) || 0; state.resetNext = true; updateDisplay('M-'); }
+  function showGT() {
+    beep(880);
+    state.current = String(state.gt);
+    state.resetNext = true;
+    addTapeEntry('GRAN TOTAL (GT)', formatNumber(state.gt), true);
+    updateDisplay('GT');
+  }
+
+  /* CRUCETA D-PAD */
+  const MODE_ORDER = ['salud', 'ritmo', 'carga', 'clase', 'planilla', 'reloj'];
+  function dpadNav(dir) {
+    beep(780);
+    const idx = MODE_ORDER.indexOf(state.activeMode);
+    if (dir === 'right') switchMode(MODE_ORDER[(idx + 1) % MODE_ORDER.length]);
+    if (dir === 'left') switchMode(MODE_ORDER[(idx - 1 + MODE_ORDER.length) % MODE_ORDER.length]);
+    if (dir === 'up') setTapeMode(state.tapeMode === 'hidden' ? 'top' : 'hidden');
+    if (dir === 'ok') calculateEqual();
+  }
+
+  /* TECLADO FÍSICO */
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key >= '0' && e.key <= '9') inputDigit(e.key);
+    else if (e.key === '.' || e.key === ',') inputDecimal();
+    else if (['+', '-', '*', '/'].includes(e.key)) inputOp(e.key);
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculateEqual(); }
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape') clearAll();
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+
+  /* ================= RELOJ EN VIVO (AMBAS PANTALLAS), CRONÓMETRO Y CUENTA REGRESIVA ================= */
+  function updateMiniClocks() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const timeStr = `${hh}:${mm}:${ss}`;
+    const c1 = document.getElementById('miniClockMain');
+    const c2 = document.getElementById('miniClockSub');
+    if (c1) c1.textContent = timeStr;
+    if (c2) c2.textContent = timeStr;
+  }
+  updateMiniClocks();
+  setInterval(updateMiniClocks, 1000);
+
+  let relojSub = 'sw';
+  let swRunning = false;
+  let swStartTs = 0;
+  let swElapsedMs = 0;
+  let swInterval = null;
+  let swLaps = [];
+
+  let cdRunning = false;
+  let cdTotalSec = 60;
+  let cdRemainingSec = 60;
+  let cdInterval = null;
+  let cdAlarmActive = false;
+
+  function switchRelojSub(sub) {
+    beep(780);
+    relojSub = sub;
+    document.getElementById('subViewSw').classList.toggle('hidden', sub !== 'sw');
+    document.getElementById('subViewCd').classList.toggle('hidden', sub !== 'cd');
+    document.getElementById('subTabSwBtn').classList.toggle('outline', sub !== 'sw');
+    document.getElementById('subTabCdBtn').classList.toggle('outline', sub !== 'cd');
+  }
+
+  function formatSw(ms) {
+    const totalCs = Math.floor(ms / 10);
+    const cs = totalCs % 100;
+    const totalSec = Math.floor(totalCs / 100);
+    const sec = totalSec % 60;
+    const min = Math.floor(totalSec / 60);
+    return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+  }
+
+  function toggleStopwatch() {
+    beep(880);
+    const btn = document.getElementById('btnSwStart');
+    const badge = document.getElementById('timerStatusBadge');
+    if (swRunning) {
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsedMs += Date.now() - swStartTs;
+      btn.textContent = 'REANUDAR';
+      badge.textContent = 'PAUSA';
+    } else {
+      swRunning = true;
+      swStartTs = Date.now();
+      btn.textContent = 'PAUSAR';
+      badge.textContent = 'CORRIENDO';
+      swInterval = setInterval(() => {
+        const cur = swElapsedMs + (Date.now() - swStartTs);
+        document.getElementById('swDisplay').textContent = formatSw(cur);
+      }, 31);
+    }
+  }
+
+  function lapStopwatch() {
+    beep(920, 0.02);
+    const cur = swRunning ? swElapsedMs + (Date.now() - swStartTs) : swElapsedMs;
+    if (cur <= 0) return;
+    const str = formatSw(cur);
+    swLaps.unshift({ n: swLaps.length + 1, t: str });
+    renderSwLaps();
+    addTapeEntry(`Vuelta #${swLaps[0].n}`, str);
+  }
+
+  function renderSwLaps() {
+    const box = document.getElementById('swLapList');
+    if (!swLaps.length) {
+      box.innerHTML = '<div style="text-align:center; opacity:0.65;">Sin vueltas registradas</div>';
+      return;
+    }
+    box.innerHTML = swLaps.map(l => `<div class="lap-row"><span>Vuelta ${l.n}</span><strong>${l.t}</strong></div>`).join('');
+  }
+
+  function resetStopwatch() {
+    beep(560);
+    swRunning = false;
+    clearInterval(swInterval);
+    swElapsedMs = 0;
+    swLaps = [];
+    document.getElementById('swDisplay').textContent = '00:00.00';
+    document.getElementById('btnSwStart').textContent = 'INICIAR';
+    document.getElementById('timerStatusBadge').textContent = 'LISTO';
+    renderSwLaps();
+  }
+
+  function formatCd(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function presetCountdownFromInputs() {
+    if (cdRunning) return;
+    const m = Math.max(0, parseInt(document.getElementById('cdMinInput').value, 10) || 0);
+    const s = Math.max(0, Math.min(59, parseInt(document.getElementById('cdSegInput').value, 10) || 0));
+    cdTotalSec = m * 60 + s;
+    cdRemainingSec = cdTotalSec;
+    document.getElementById('cdDisplay').textContent = formatCd(cdRemainingSec);
+    stopCountdownAlarm();
+  }
+
+  function setQuickCd(m, s) {
+    beep(800);
+    if (cdRunning) {
+      clearInterval(cdInterval);
+      cdRunning = false;
+      document.getElementById('btnCdStart').textContent = 'INICIAR';
+    }
+    document.getElementById('cdMinInput').value = m;
+    document.getElementById('cdSegInput').value = s;
+    presetCountdownFromInputs();
+  }
+
+  function toggleCountdown() {
+    beep(880);
+    stopCountdownAlarm();
+    const btn = document.getElementById('btnCdStart');
+    const badge = document.getElementById('timerStatusBadge');
+    if (cdRunning) {
+      cdRunning = false;
+      clearInterval(cdInterval);
+      btn.textContent = 'REANUDAR';
+      badge.textContent = 'PAUSA';
+      return;
+    }
+    if (cdRemainingSec <= 0) presetCountdownFromInputs();
+    if (cdRemainingSec <= 0) return;
+    cdRunning = true;
+    btn.textContent = 'PAUSAR';
+    badge.textContent = 'TEMPORIZ.';
+    cdInterval = setInterval(() => {
+      cdRemainingSec -= 1;
+      document.getElementById('cdDisplay').textContent = formatCd(cdRemainingSec);
+      if (cdRemainingSec <= 0) {
+        cdRunning = false;
+        clearInterval(cdInterval);
+        btn.textContent = 'INICIAR';
+        badge.textContent = '¡TIEMPO!';
+        cdAlarmActive = true;
+        document.getElementById('cdDisplay').classList.add('alarm-flash');
+        beep(1180, 0.25);
+        setTimeout(() => { if (cdAlarmActive) beep(1180, 0.25); }, 320);
+        addTapeEntry('Cuenta Regresiva', '¡TIEMPO CUMPLIDO!', true);
+      }
+    }, 1000);
+  }
+
+  function resetCountdown() {
+    beep(560);
+    cdRunning = false;
+    clearInterval(cdInterval);
+    stopCountdownAlarm();
+    presetCountdownFromInputs();
+    document.getElementById('btnCdStart').textContent = 'INICIAR';
+    document.getElementById('timerStatusBadge').textContent = 'LISTO';
+  }
+
+  function stopCountdownAlarm() {
+    cdAlarmActive = false;
+    const disp = document.getElementById('cdDisplay');
+    if (disp) disp.classList.remove('alarm-flash');
+  }
+
+  function sendActiveTimerToTape() {
+    beep(860);
+    if (relojSub === 'sw') {
+      const cur = swRunning ? swElapsedMs + (Date.now() - swStartTs) : swElapsedMs;
+      addTapeEntry('Cronómetro', formatSw(cur), true);
+    } else {
+      addTapeEntry('Cuenta Regresiva', `${formatCd(cdRemainingSec)} restante`, true);
+    }
+  }
+
+  /* INICIALIZACIÓN */
+  if (savedTitle) document.getElementById('sheetTitleInput').value = savedTitle;
+  renderTape();
+  renderSheet();
+  renderPdfList();
+  updateStepUI();
+  updateDisplay('VAL');
+</script>
+</body>
+</html>
